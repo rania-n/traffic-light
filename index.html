@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Lampu Lalu Lintas — Rania Nurillah</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🚦</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER & PEMILIH MODE -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🚦</div>
+            <div>
+                <h1>Simulasi Lampu Lalu Lintas</h1>
+                <p>Rania Nurillah &bull; No. 24 &bull; XI RPL 2</p>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <div class="mode-segmented" role="group" aria-label="Pilih Mode">
+                <button type="button" class="mode-btn" id="btnModeTanpa">Tanpa Mobil</button>
+                <button type="button" class="mode-btn" id="btnModeMobil">Dengan Mobil</button>
+            </div>
+            <button type="button" class="icon-btn" id="btnTheme" title="Ganti Tema Siang / Malam">🌙</button>
+        </div>
+    </header>
+
+    <!-- LAYOUT DESKTOP: KIRI LAMPU MERAH, KANAN MENU (SEJAJAR ATAS & BAWAH) -->
+    <main class="workspace">
+
+        <!-- SISI KIRI: KANVAS PERSIMPANGAN 640x640 -->
+        <section class="card stage-card">
+            <div class="stage-viewport" id="stageViewport">
+                <div class="simpang" id="simpangCanvas">
+
+                    <!-- 4 Taman Sudut -->
+                    <div class="taman tl"></div>
+                    <div class="taman tr"></div>
+                    <div class="taman bl"></div>
+                    <div class="taman br"></div>
+
+                    <div class="trotoar tl"></div>
+                    <div class="trotoar tr"></div>
+                    <div class="trotoar bl"></div>
+                    <div class="trotoar br"></div>
+
+                    <!-- Pepohonan Taman Simetris di 4 Sudut -->
+                    <div class="pohon besar"  style="top:22px; left:22px;"></div>
+                    <div class="pohon sedang" style="top:26px; left:80px;"></div>
+                    <div class="pohon sedang" style="top:80px; left:26px;"></div>
+                    <div class="pohon kecil"  style="top:76px; left:76px;"></div>
+
+                    <div class="pohon besar"  style="top:22px; right:22px;"></div>
+                    <div class="pohon sedang" style="top:26px; right:80px;"></div>
+                    <div class="pohon sedang" style="top:80px; right:26px;"></div>
+                    <div class="pohon kecil"  style="top:76px; right:76px;"></div>
+
+                    <div class="pohon besar"  style="bottom:22px; left:22px;"></div>
+                    <div class="pohon sedang" style="bottom:26px; left:80px;"></div>
+                    <div class="pohon sedang" style="bottom:80px; left:26px;"></div>
+                    <div class="pohon kecil"  style="bottom:76px; left:76px;"></div>
+
+                    <div class="pohon besar"  style="bottom:22px; right:22px;"></div>
+                    <div class="pohon sedang" style="bottom:26px; right:80px;"></div>
+                    <div class="pohon sedang" style="bottom:80px; right:26px;"></div>
+                    <div class="pohon kecil"  style="bottom:76px; right:76px;"></div>
+
+                    <!-- Jalan Aspal & Marka -->
+                    <div class="jalan-v"></div>
+                    <div class="jalan-h"></div>
+
+                    <!-- Garis Kuning Ganda (Berhenti Sebelum Zebra Cross) -->
+                    <div class="kuning-v utara"></div>
+                    <div class="kuning-v selatan"></div>
+                    <div class="kuning-h timur"></div>
+                    <div class="kuning-h barat"></div>
+
+                    <!-- Garis Putus-Putus Lajur -->
+                    <div class="putus v-utara"></div>
+                    <div class="putus v-selatan"></div>
+                    <div class="putus h-timur"></div>
+                    <div class="putus h-barat"></div>
+
+                    <!-- Zebra Cross, Stop Line, Panah, Alur Hijau (4 Arah) -->
+                    <div class="zebra utara"></div>
+                    <div class="stopline utara"></div>
+                    <div class="panah-marka utara">⬇</div>
+                    <div class="lane-flow utara" id="flow-utara">
+                        <span class="flow-chevron">⬇</span>
+                        <span class="flow-chevron">⬇</span>
+                        <span class="flow-chevron">⬇</span>
+                    </div>
+
+                    <div class="zebra timur"></div>
+                    <div class="stopline timur"></div>
+                    <div class="panah-marka timur">⬅</div>
+                    <div class="lane-flow timur" id="flow-timur">
+                        <span class="flow-chevron">⬅</span>
+                        <span class="flow-chevron">⬅</span>
+                        <span class="flow-chevron">⬅</span>
+                    </div>
+
+                    <div class="zebra selatan"></div>
+                    <div class="stopline selatan"></div>
+                    <div class="panah-marka selatan">⬆</div>
+                    <div class="lane-flow selatan" id="flow-selatan">
+                        <span class="flow-chevron">⬆</span>
+                        <span class="flow-chevron">⬆</span>
+                        <span class="flow-chevron">⬆</span>
+                    </div>
+
+                    <div class="zebra barat"></div>
+                    <div class="stopline barat"></div>
+                    <div class="panah-marka barat">➡</div>
+                    <div class="lane-flow barat" id="flow-barat">
+                        <span class="flow-chevron">➡</span>
+                        <span class="flow-chevron">➡</span>
+                        <span class="flow-chevron">➡</span>
+                    </div>
+
+                    <!-- Yellow Box Junction -->
+                    <div class="yellow-box-junction"></div>
+
+                    <!-- Lampu Penerangan Jalan (PJU) di 4 Sudut Trotoar -->
+                    <div class="pju pju1"></div>
+                    <div class="pju pju2"></div>
+                    <div class="pju pju3"></div>
+                    <div class="pju pju4"></div>
+
+                    <!-- 4 Tiang Lampu Lalu Lintas (Ramping & Rapi di Sudut Garis Henti) -->
+                    <div class="traffic-pole utara" data-jump="utara" title="Klik untuk aktifkan Utara">
+                        <div class="pole-arm"></div>
+                        <div class="traffic-fixture vertikal">
+                            <span class="fixture-tag">U</span>
+                            <span class="fixture-timer" id="pole-timer-utara">4s</span>
+                            <div class="bohlam merah"  id="pole-merah-utara"></div>
+                            <div class="bohlam kuning" id="pole-kuning-utara"></div>
+                            <div class="bohlam hijau"  id="pole-hijau-utara"></div>
+                        </div>
+                    </div>
+
+                    <div class="traffic-pole timur" data-jump="timur" title="Klik untuk aktifkan Timur">
+                        <div class="pole-arm"></div>
+                        <div class="traffic-fixture horizontal">
+                            <span class="fixture-tag">T</span>
+                            <span class="fixture-timer" id="pole-timer-timur">4s</span>
+                            <div class="bohlam merah"  id="pole-merah-timur"></div>
+                            <div class="bohlam kuning" id="pole-kuning-timur"></div>
+                            <div class="bohlam hijau"  id="pole-hijau-timur"></div>
+                        </div>
+                    </div>
+
+                    <div class="traffic-pole selatan" data-jump="selatan" title="Klik untuk aktifkan Selatan">
+                        <div class="pole-arm"></div>
+                        <div class="traffic-fixture vertikal">
+                            <span class="fixture-tag">S</span>
+                            <span class="fixture-timer" id="pole-timer-selatan">4s</span>
+                            <div class="bohlam merah"  id="pole-merah-selatan"></div>
+                            <div class="bohlam kuning" id="pole-kuning-selatan"></div>
+                            <div class="bohlam hijau"  id="pole-hijau-selatan"></div>
+                        </div>
+                    </div>
+
+                    <div class="traffic-pole barat" data-jump="barat" title="Klik untuk aktifkan Barat">
+                        <div class="pole-arm"></div>
+                        <div class="traffic-fixture horizontal">
+                            <span class="fixture-tag">B</span>
+                            <span class="fixture-timer" id="pole-timer-barat">4s</span>
+                            <div class="bohlam merah"  id="pole-merah-barat"></div>
+                            <div class="bohlam kuning" id="pole-kuning-barat"></div>
+                            <div class="bohlam hijau"  id="pole-hijau-barat"></div>
+                        </div>
+                    </div>
+
+                    <!-- Layer Kendaraan -->
+                    <div class="vehicle-layer" id="vehicleLayer"></div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SISI KANAN: MENU STATUS LAMPU & KONTROL (SEJAJAR BAWAH DENGAN KIRI) -->
+        <aside class="side-panel">
+
+            <!-- 4 Card Status Lampu Merah -->
+            <section class="card panel-status" aria-label="Status 4 Lampu Lalu Lintas">
+                <div class="panel-header">
+                    <span class="section-label">Status Lampu</span>
+                    <span class="cycle-badge" id="cycleBadge">Siklus #1</span>
+                </div>
+
+                <div class="status-row">
+                    <div class="status-card" id="card-utara" data-jump="utara">
+                        <div class="sc-head">
+                            <span class="sc-dir">⬇ Utara</span>
+                            <div class="mini-lights" id="mini-utara">
+                                <span class="ml merah"></span>
+                                <span class="ml kuning"></span>
+                                <span class="ml hijau"></span>
+                            </div>
+                        </div>
+                        <div class="sc-body">
+                            <span class="sc-cd" id="card-cd-utara">4s</span>
+                            <span class="sc-status" id="card-status-utara">Merah</span>
+                        </div>
+                        <div class="sc-foot" id="card-q-utara">0 antre</div>
+                    </div>
+
+                    <div class="status-card" id="card-timur" data-jump="timur">
+                        <div class="sc-head">
+                            <span class="sc-dir">⬅ Timur</span>
+                            <div class="mini-lights" id="mini-timur">
+                                <span class="ml merah"></span>
+                                <span class="ml kuning"></span>
+                                <span class="ml hijau"></span>
+                            </div>
+                        </div>
+                        <div class="sc-body">
+                            <span class="sc-cd" id="card-cd-timur">4s</span>
+                            <span class="sc-status" id="card-status-timur">Merah</span>
+                        </div>
+                        <div class="sc-foot" id="card-q-timur">0 antre</div>
+                    </div>
+
+                    <div class="status-card" id="card-selatan" data-jump="selatan">
+                        <div class="sc-head">
+                            <span class="sc-dir">⬆ Selatan</span>
+                            <div class="mini-lights" id="mini-selatan">
+                                <span class="ml merah"></span>
+                                <span class="ml kuning"></span>
+                                <span class="ml hijau"></span>
+                            </div>
+                        </div>
+                        <div class="sc-body">
+                            <span class="sc-cd" id="card-cd-selatan">4s</span>
+                            <span class="sc-status" id="card-status-selatan">Merah</span>
+                        </div>
+                        <div class="sc-foot" id="card-q-selatan">0 antre</div>
+                    </div>
+
+                    <div class="status-card" id="card-barat" data-jump="barat">
+                        <div class="sc-head">
+                            <span class="sc-dir">➡ Barat</span>
+                            <div class="mini-lights" id="mini-barat">
+                                <span class="ml merah"></span>
+                                <span class="ml kuning"></span>
+                                <span class="ml hijau"></span>
+                            </div>
+                        </div>
+                        <div class="sc-body">
+                            <span class="sc-cd" id="card-cd-barat">4s</span>
+                            <span class="sc-status" id="card-status-barat">Merah</span>
+                        </div>
+                        <div class="sc-foot" id="card-q-barat">0 antre</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel Kontrol -->
+            <section class="card panel-controls">
+                <div class="panel-header">
+                    <span class="section-label">Kontrol Simulasi</span>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="ctrl-btn running" id="btnPlayPause">⏸ Jeda</button>
+                    <button type="button" class="ctrl-btn" id="btnNextDir">⏭ Berikutnya</button>
+                    <button type="button" class="ctrl-btn" id="btnReset">🔄 Reset</button>
+                </div>
+
+                <div class="speed-row">
+                    <span>Kecepatan</span>
+                    <div class="speed-pills">
+                        <button type="button" class="speed-pill" data-speed="0.5">0.5×</button>
+                        <button type="button" class="speed-pill active" data-speed="1">1×</button>
+                        <button type="button" class="speed-pill" data-speed="2">2×</button>
+                    </div>
+                </div>
+
+                <div class="speed-row">
+                    <span>Preset Durasi</span>
+                    <div class="speed-pills">
+                        <button type="button" class="speed-pill" data-preset="cepat">Cepat</button>
+                        <button type="button" class="speed-pill active" data-preset="normal">Normal</button>
+                        <button type="button" class="speed-pill" data-preset="padat">Padat</button>
+                    </div>
+                </div>
+
+                <div class="slider-list">
+                    <div class="slider-box">
+                        <div class="slider-head">
+                            <span class="slider-name"><span class="dot hijau"></span>Hijau</span>
+                            <span class="val" id="valGreen">4s</span>
+                        </div>
+                        <input type="range" id="rangeGreen" min="3" max="12" value="4">
+                    </div>
+                    <div class="slider-box">
+                        <div class="slider-head">
+                            <span class="slider-name"><span class="dot kuning"></span>Kuning</span>
+                            <span class="val" id="valYellow">2s</span>
+                        </div>
+                        <input type="range" id="rangeYellow" min="1" max="5" value="2">
+                    </div>
+                    <div class="slider-box">
+                        <div class="slider-head">
+                            <span class="slider-name"><span class="dot merah"></span>All-Red</span>
+                            <span class="val" id="valRed">1s</span>
+                        </div>
+                        <input type="range" id="rangeRed" min="1" max="4" value="1">
+                    </div>
+                </div>
+            </section>
+
+        </aside>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

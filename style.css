@@ -1,0 +1,1423 @@
+/* ============================================================================
+   1. VARIABEL TEMA & WARNA
+   ============================================================================ */
+:root {
+    --bg-body: #050912;
+    --bg-card: rgba(15, 23, 42, 0.92);
+    --bg-sub: #162035;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --green: #10b981;
+    --bulb-off: #1a2438;
+
+    --asphalt: #1b202d;
+    --asphalt-mid: #161b26;
+    --sidewalk: #334155;
+    --sidewalk-edge: #475569;
+    --park: #0a2819;
+    --park-inner: #14462c;
+    --plaza: rgba(148, 163, 184, 0.15);
+    --night-overlay: 1;
+}
+
+body.day-theme {
+    --bg-body: #e4ebf4;
+    --bg-card: rgba(255, 255, 255, 0.96);
+    --bg-sub: #f1f5f9;
+    --border: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --accent: #0284c7;
+
+    --asphalt: #2c3342;
+    --asphalt-mid: #252b38;
+    --sidewalk: #94a3b8;
+    --sidewalk-edge: #cbd5e1;
+    --park: #15803d;
+    --park-inner: #22c55e;
+    --plaza: rgba(255, 255, 255, 0.22);
+    --night-overlay: 0;
+}
+
+/* ============================================================================
+   2. RESET & LAYOUT UTAMA
+   ============================================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-body);
+    background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.15), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.1), transparent 48%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 18px 16px 28px;
+    display: flex;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================================
+   3. HEADER & TOGGLE MODE
+   ============================================================================ */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--bg-card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(16, 185, 129, 0.18));
+    border: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+.brand h1 {
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.brand p {
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.mode-segmented {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border-strong);
+    gap: 4px;
+}
+
+.mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+    color: var(--text);
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.32);
+}
+
+.icon-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-sub);
+    color: var(--text);
+    font-size: 0.92rem;
+    padding: 8px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.icon-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* ============================================================================
+   4. LAYOUT DESKTOP: KIRI LAMPU MERAH, KANAN MENU (SEJAJAR ATAS & BAWAH)
+   ============================================================================ */
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 360px);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.stage-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.section-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.cycle-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/* ============================================================================
+   5. KANVAS PERSIMPANGAN (640x640, LAJUR KIRI INDONESIA + HIASAN TAMAN)
+   ============================================================================ */
+.stage-viewport {
+    width: 100%;
+    max-width: min(586px, 74vh);
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--border-strong);
+    background: var(--park);
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+}
+
+.simpang {
+    width: 640px;
+    height: 640px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    overflow: hidden;
+    background: var(--park);
+    user-select: none;
+}
+
+/* Taman 4 Sudut (Rumput Rapi + Pepohonan Rindang) */
+.taman {
+    position: absolute;
+    z-index: 1;
+    width: 220px;
+    height: 220px;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.03) 0 14px,
+            transparent 14px 28px
+        ),
+        radial-gradient(circle at center, var(--park-inner) 0%, var(--park) 86%);
+}
+
+.taman.tl { top: 0; left: 0; }
+.taman.tr { top: 0; right: 0; }
+.taman.bl { bottom: 0; left: 0; }
+.taman.br { bottom: 0; right: 0; }
+
+.taman.tl .park-pond {
+    top: 70px;
+    left: 70px;
+}
+
+.taman.tr .park-pond {
+    top: 70px;
+    right: 70px;
+}
+
+.taman.bl .park-pond {
+    bottom: 70px;
+    left: 70px;
+}
+
+.taman.br .park-pond {
+    bottom: 70px;
+    right: 70px;
+}
+
+/* Trotoar Sudut */
+.trotoar {
+    position: absolute;
+    z-index: 2;
+    width: 220px;
+    height: 220px;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 2px var(--sidewalk-edge);
+}
+
+.trotoar.tl { top: 0; left: 0; border-right: 16px solid var(--sidewalk); border-bottom: 16px solid var(--sidewalk); border-bottom-right-radius: 24px; }
+.trotoar.tr { top: 0; right: 0; border-left: 16px solid var(--sidewalk); border-bottom: 16px solid var(--sidewalk); border-bottom-left-radius: 24px; }
+.trotoar.bl { bottom: 0; left: 0; border-right: 16px solid var(--sidewalk); border-top: 16px solid var(--sidewalk); border-top-right-radius: 24px; }
+.trotoar.br { bottom: 0; right: 0; border-left: 16px solid var(--sidewalk); border-top: 16px solid var(--sidewalk); border-top-left-radius: 24px; }
+
+/* Pepohonan Taman Simetris */
+.pohon {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: 3px 6px 12px rgba(0, 0, 0, 0.42);
+}
+.pohon::after {
+    content: '';
+    position: absolute;
+    inset: 22%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+.pohon.besar  { width: 46px; height: 46px; background: radial-gradient(circle at 35% 35%, #4ade80, #16a34a 58%, #14532d); }
+.pohon.sedang { width: 32px; height: 32px; background: radial-gradient(circle at 35% 35%, #86efac, #22c55e 58%, #166534); }
+.pohon.kecil  { width: 22px; height: 22px; background: radial-gradient(circle at 35% 35%, #bbf7d0, #4ade80 60%, #15803d); }
+
+.flower-bed.tl {
+    top: 26px;
+    left: 126px;
+}
+
+.flower-bed.tr {
+    top: 26px;
+    right: 126px;
+}
+
+.flower-bed.bl {
+    bottom: 26px;
+    left: 126px;
+}
+
+.flower-bed.br {
+    bottom: 26px;
+    right: 126px;
+}
+
+.bench.tl {
+    top: 132px;
+    left: 72px;
+}
+
+.bench.tr {
+    top: 132px;
+    right: 72px;
+}
+
+.bench.bl {
+    bottom: 132px;
+    left: 72px;
+}
+
+.bench.br {
+    bottom: 132px;
+    right: 72px;
+}
+
+/* Jalan Aspal */
+.jalan-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 220px;
+    width: 200px;
+    background: linear-gradient(90deg, var(--asphalt) 0%, var(--asphalt-mid) 50%, var(--asphalt) 100%);
+    z-index: 1;
+}
+
+.jalan-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 220px;
+    height: 200px;
+    background: linear-gradient(180deg, var(--asphalt) 0%, var(--asphalt-mid) 50%, var(--asphalt) 100%);
+    z-index: 1;
+}
+
+/* Garis Kuning Ganda (Berhenti Rapi Sebelum Zebra Cross) */
+.kuning-v {
+    position: absolute;
+    z-index: 3;
+    left: 318px;
+    width: 4px;
+    height: 196px;
+    background: repeating-linear-gradient(90deg, #f59e0b 0 1px, transparent 1px 3px, #f59e0b 3px 4px);
+}
+
+.kuning-v.utara {
+    top: 0;
+}
+
+.kuning-v.selatan {
+    bottom: 0;
+}
+
+.kuning-h {
+    position: absolute;
+    z-index: 3;
+    top: 318px;
+    height: 4px;
+    width: 196px;
+    background: repeating-linear-gradient(180deg, #f59e0b 0 1px, transparent 1px 3px, #f59e0b 3px 4px);
+}
+
+.kuning-h.barat {
+    left: 0;
+}
+
+.kuning-h.timur {
+    right: 0;
+}
+
+/* Garis Putus-Putus Lajur (Aturan Lajur Kiri Indonesia) */
+.putus {
+    position: absolute;
+    z-index: 3;
+}
+
+.putus.v-utara {
+    right: 274px;
+    top: 0;
+    height: 190px;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 12px, transparent 12px 24px);
+}
+
+.putus.v-selatan {
+    left: 274px;
+    bottom: 0;
+    height: 190px;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 12px, transparent 12px 24px);
+}
+
+.putus.h-barat {
+    top: 274px;
+    left: 0;
+    width: 190px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 12px, transparent 12px 24px);
+}
+
+.putus.h-timur {
+    bottom: 274px;
+    right: 0;
+    width: 190px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 12px, transparent 12px 24px);
+}
+
+/* Zebra Cross & Stop Line (Lajur Kiri Indonesia) */
+.zebra {
+    position: absolute;
+    z-index: 4;
+    opacity: 0.88;
+}
+
+.zebra.utara {
+    top: 200px;
+    left: 222px;
+    width: 196px;
+    height: 16px;
+    background: repeating-linear-gradient(90deg, #f8fafc 0 10px, transparent 10px 20px);
+}
+
+.zebra.selatan {
+    bottom: 200px;
+    left: 222px;
+    width: 196px;
+    height: 16px;
+    background: repeating-linear-gradient(90deg, #f8fafc 0 10px, transparent 10px 20px);
+}
+
+.zebra.timur {
+    top: 222px;
+    right: 200px;
+    width: 16px;
+    height: 196px;
+    background: repeating-linear-gradient(180deg, #f8fafc 0 10px, transparent 10px 20px);
+}
+
+.zebra.barat {
+    top: 222px;
+    left: 200px;
+    width: 16px;
+    height: 196px;
+    background: repeating-linear-gradient(180deg, #f8fafc 0 10px, transparent 10px 20px);
+}
+
+.stopline {
+    position: absolute;
+    background: #ffffff;
+    z-index: 5;
+}
+
+.stopline.utara {
+    top: 191px;
+    right: 222px;
+    width: 96px;
+    height: 5px;
+}
+
+.stopline.selatan {
+    bottom: 191px;
+    left: 222px;
+    width: 96px;
+    height: 5px;
+}
+
+.stopline.barat {
+    top: 222px;
+    left: 191px;
+    width: 5px;
+    height: 96px;
+}
+
+.stopline.timur {
+    bottom: 222px;
+    right: 191px;
+    width: 5px;
+    height: 96px;
+}
+
+/* Sorotan Alur Lajur Aktif (Lajur Kiri Indonesia) */
+.lane-flow {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.lane-flow.active-green {
+    opacity: 1;
+}
+
+.lane-flow.active-yellow {
+    opacity: 0.65;
+    filter: hue-rotate(-105deg) saturate(1.3);
+}
+
+.lane-flow.utara {
+    top: 0;
+    right: 220px;
+    width: 98px;
+    height: 191px;
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.03), rgba(16, 185, 129, 0.2));
+}
+
+.lane-flow.selatan {
+    bottom: 0;
+    left: 220px;
+    width: 98px;
+    height: 191px;
+    flex-direction: column-reverse;
+    background: linear-gradient(0deg, rgba(16, 185, 129, 0.03), rgba(16, 185, 129, 0.2));
+}
+
+.lane-flow.barat {
+    top: 220px;
+    left: 0;
+    width: 191px;
+    height: 98px;
+    flex-direction: row;
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.03), rgba(16, 185, 129, 0.2));
+}
+
+.lane-flow.timur {
+    bottom: 220px;
+    right: 0;
+    width: 191px;
+    height: 98px;
+    flex-direction: row-reverse;
+    background: linear-gradient(270deg, rgba(16, 185, 129, 0.03), rgba(16, 185, 129, 0.2));
+}
+
+.flow-chevron {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: rgba(52, 211, 153, 0.9);
+    animation: flowPulse 1.1s infinite ease-in-out;
+}
+
+.flow-chevron:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.flow-chevron:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes flowPulse {
+
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.92);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* Panah Marka & Yellow Box Junction (Lajur Kiri Indonesia) */
+.panah-marka {
+    position: absolute;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.22);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.panah-marka.utara {
+    top: 136px;
+    right: 240px;
+}
+
+.panah-marka.selatan {
+    bottom: 136px;
+    left: 240px;
+}
+
+.panah-marka.barat {
+    top: 240px;
+    left: 136px;
+}
+
+.panah-marka.timur {
+    bottom: 240px;
+    right: 136px;
+}
+
+.yellow-box-junction {
+    position: absolute;
+    z-index: 3;
+    top: 226px;
+    left: 226px;
+    width: 188px;
+    height: 188px;
+    border: 2px solid rgba(245, 158, 11, 0.62);
+    background:
+        repeating-linear-gradient(45deg, transparent, transparent 14px, rgba(245, 158, 11, 0.11) 14px, rgba(245, 158, 11, 0.11) 16px),
+        repeating-linear-gradient(-45deg, transparent, transparent 14px, rgba(245, 158, 11, 0.11) 14px, rgba(245, 158, 11, 0.11) 16px);
+    pointer-events: none;
+}
+
+/* Lampu Jalan (PJU) di 4 Sudut Trotoar */
+.pju {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fef08a;
+    z-index: 24;
+    box-shadow: 0 0 12px #fef08a, 0 0 26px rgba(254, 240, 138, 0.4);
+}
+
+.pju::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 112px;
+    height: 112px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.16) 0%, transparent 70%);
+    opacity: var(--night-overlay);
+    pointer-events: none;
+}
+
+.pju.pju1 {
+    top: 207px;
+    left: 207px;
+}
+
+.pju.pju2 {
+    top: 207px;
+    right: 207px;
+}
+
+.pju.pju3 {
+    bottom: 207px;
+    left: 207px;
+}
+
+.pju.pju4 {
+    bottom: 207px;
+    right: 207px;
+}
+
+/* ============================================================================
+   6. TIANG LAMPU LALU LINTAS (DI SISI KIRI MASING-MASING LAJUR MASUK)
+   ============================================================================ */
+.traffic-pole {
+    position: absolute;
+    z-index: 30;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.traffic-pole:hover {
+    transform: scale(1.06);
+}
+
+.traffic-fixture {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(145deg, #111827, #030712);
+    border: 1.5px solid #64748b;
+    border-radius: 8px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.65);
+}
+
+.traffic-fixture.vertikal {
+    flex-direction: column;
+    width: 32px;
+}
+
+.traffic-fixture.horizontal {
+    flex-direction: row;
+    height: 32px;
+}
+
+.pole-arm {
+    position: absolute;
+    z-index: 1;
+    background: #64748b;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.pole-arm::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
+    border: 1.5px solid #1e293b;
+}
+
+/* Utara (arah turun ⬇): trotoar kiri pengemudi di kanan atas */
+.traffic-pole.utara {
+    top: 96px;
+    right: 170px;
+}
+
+.traffic-pole.utara .pole-arm {
+    left: -12px;
+    bottom: 10px;
+    width: 14px;
+    height: 4px;
+}
+
+.traffic-pole.utara .pole-arm::after {
+    left: -3px;
+    top: -1.5px;
+}
+
+/* Timur (arah kiri ⬅): trotoar kiri pengemudi di kanan bawah */
+.traffic-pole.timur {
+    bottom: 170px;
+    right: 96px;
+}
+
+.traffic-pole.timur .pole-arm {
+    top: -12px;
+    left: 10px;
+    width: 4px;
+    height: 14px;
+}
+
+.traffic-pole.timur .pole-arm::after {
+    top: -3px;
+    left: -1.5px;
+}
+
+/* Selatan (arah naik ⬆): trotoar kiri pengemudi di kiri bawah */
+.traffic-pole.selatan {
+    bottom: 96px;
+    left: 170px;
+}
+
+.traffic-pole.selatan .pole-arm {
+    right: -12px;
+    top: 10px;
+    width: 14px;
+    height: 4px;
+}
+
+.traffic-pole.selatan .pole-arm::after {
+    right: -3px;
+    top: -1.5px;
+}
+
+/* Barat (arah kanan ➡): trotoar kiri pengemudi di kiri atas */
+.traffic-pole.barat {
+    top: 170px;
+    left: 96px;
+}
+
+.traffic-pole.barat .pole-arm {
+    bottom: -12px;
+    right: 10px;
+    width: 4px;
+    height: 14px;
+}
+
+.traffic-pole.barat .pole-arm::after {
+    bottom: -3px;
+    left: -1.5px;
+}
+
+.fixture-tag {
+    font-size: 0.56rem;
+    font-weight: 800;
+    color: #cbd5e1;
+    line-height: 1;
+}
+
+.fixture-timer {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 1px 3px;
+    border-radius: 4px;
+    background: #020617;
+    color: #fbbf24;
+    border: 1px solid #334155;
+    min-width: 22px;
+    text-align: center;
+}
+
+.bohlam {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--bulb-off);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
+}
+
+.bohlam.merah.on {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444, 0 0 20px rgba(239, 68, 68, 0.9);
+}
+
+.bohlam.kuning.on {
+    background: #f59e0b;
+    box-shadow: 0 0 10px #f59e0b, 0 0 20px rgba(245, 158, 11, 0.9);
+}
+
+.bohlam.hijau.on {
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981, 0 0 20px rgba(16, 185, 129, 0.9);
+}
+
+/* ============================================================================
+   7. KENDARAAN CSS (ORIENTASI KANONIKAL +X, ROTASI VIA JS)
+   ============================================================================ */
+.vehicle-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.simpang.no-cars .vehicle-layer {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.veh {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.veh.motor {
+    border-radius: 4px;
+}
+
+.veh .beam {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    left: 100%;
+    width: 26px;
+    pointer-events: none;
+    opacity: calc(0.16 + 0.45 * var(--night-overlay));
+    background: linear-gradient(to right, rgba(254, 240, 138, 0.52), transparent);
+    clip-path: polygon(0% 12%, 100% 0%, 100% 100%, 0% 88%);
+}
+
+.veh .headlight {
+    position: absolute;
+    right: -1px;
+    width: 3px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fef08a;
+    box-shadow: 0 0 6px #fef08a;
+}
+
+.veh .headlight.l {
+    top: 3px;
+}
+
+.veh .headlight.r {
+    bottom: 3px;
+}
+
+.veh .taillight {
+    position: absolute;
+    left: 0;
+    width: 3px;
+    height: 5px;
+    border-radius: 50%;
+    background: #991b1b;
+}
+
+.veh .taillight.l {
+    top: 3px;
+}
+
+.veh .taillight.r {
+    bottom: 3px;
+}
+
+.veh.braking .taillight {
+    background: #ff2b2b;
+    box-shadow: 0 0 8px #ef4444, 0 0 14px rgba(239, 68, 68, 0.9);
+}
+
+.veh.motor .headlight.l,
+.veh.motor .taillight.l {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.veh .blinker {
+    position: absolute;
+    right: 1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fbbf24;
+    animation: blinkAmber 0.42s infinite;
+}
+
+.veh .blinker.left {
+    top: -1px;
+}
+
+.veh .blinker.right {
+    bottom: -1px;
+}
+
+@keyframes blinkAmber {
+
+    0%,
+    49% {
+        opacity: 1;
+        box-shadow: 0 0 8px #f59e0b;
+    }
+
+    50%,
+    100% {
+        opacity: 0.15;
+        box-shadow: none;
+    }
+}
+
+.veh .palang-medis {
+    position: absolute;
+    top: 50%;
+    left: 46%;
+    transform: translate(-50%, -50%);
+    width: 11px;
+    height: 4px;
+    background: #ef4444;
+}
+
+.veh .palang-medis::after {
+    content: '';
+    position: absolute;
+    top: -3.5px;
+    left: 3.5px;
+    width: 4px;
+    height: 11px;
+    background: #ef4444;
+}
+
+.veh .strobo {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 10px;
+    border-radius: 2px;
+    animation: strobeFlash 0.28s infinite;
+}
+
+@keyframes strobeFlash {
+
+    0%,
+    100% {
+        background: #ef4444;
+        box-shadow: 0 0 10px #ef4444;
+    }
+
+    50% {
+        background: #3b82f6;
+        box-shadow: 0 0 10px #3b82f6;
+    }
+}
+
+/* ============================================================================
+   8. MENU KANAN: STATUS LAMPU (2x2) & KONTROL SIMULASI (SEJAJAR BAWAH)
+   ============================================================================ */
+.status-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.status-card {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.status-card.is-green {
+    border-color: rgba(16, 185, 129, 0.65);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.14);
+}
+
+.status-card.is-yellow {
+    border-color: rgba(245, 158, 11, 0.65);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
+}
+
+.sc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.sc-dir {
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.mini-lights {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: #0b1120;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.ml {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22304a;
+}
+
+.ml.merah.on {
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+}
+
+.ml.kuning.on {
+    background: var(--yellow);
+    box-shadow: 0 0 8px var(--yellow);
+}
+
+.ml.hijau.on {
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+}
+
+.sc-body {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.sc-cd {
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.sc-status {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(239, 68, 68, 0.14);
+    color: var(--red);
+}
+
+.status-card.is-green .sc-status {
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--green);
+}
+
+.status-card.is-yellow .sc-status {
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--yellow);
+}
+
+.sc-foot {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+body.mode-tanpa .sc-foot {
+    display: none;
+}
+
+/* Panel Kontrol Mengisi Tinggi Tersisa Agar Batas Bawah Sejajar */
+.panel-controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.panel-controls .panel-header {
+    margin-bottom: 0;
+}
+
+.btn-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.ctrl-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-sub);
+    color: var(--text);
+    padding: 9px 6px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.ctrl-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.ctrl-btn.running {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: var(--green);
+}
+
+.ctrl-btn.paused {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: var(--yellow);
+}
+
+.speed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    border-radius: 11px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+}
+
+.speed-row span {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.speed-pills {
+    display: flex;
+    gap: 4px;
+}
+
+.speed-pill {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.speed-pill.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.slider-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.slider-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 11px;
+}
+
+.slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.slider-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.dot.hijau {
+    background: var(--green);
+}
+
+.dot.kuning {
+    background: var(--yellow);
+}
+
+.dot.merah {
+    background: var(--red);
+}
+
+.slider-head .val {
+    font-weight: 800;
+    color: var(--accent);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #0ea5e9;
+    cursor: pointer;
+}
+
+/* ============================================================================
+   9. RESPONSIVE TABLET & MOBILE
+   ============================================================================ */
+@media (max-width: 939px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .stage-viewport {
+        max-width: min(560px, 68vh, 100%);
+    }
+
+    .status-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .slider-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639px) {
+    body {
+        padding: 10px 10px 22px;
+    }
+
+    .app-shell {
+        gap: 10px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .topbar-actions {
+        width: 100%;
+    }
+
+    .mode-segmented {
+        flex: 1;
+    }
+
+    .mode-btn {
+        flex: 1;
+        text-align: center;
+        padding: 8px 10px;
+    }
+
+    .card {
+        padding: 10px;
+        border-radius: 14px;
+    }
+
+    .stage-card {
+        padding: 8px;
+    }
+
+    .stage-viewport {
+        max-width: 100%;
+        border-radius: 10px;
+    }
+
+    .status-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .status-card {
+        padding: 10px 11px;
+        border-radius: 13px;
+    }
+
+    .sc-cd {
+        font-size: 1.15rem;
+    }
+
+    .slider-list {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
