@@ -7,6 +7,11 @@ Tugas Pemrograman Web — Simulasi Persimpangan Lalu Lintas Interaktif.
 - **No. Absen:** 24
 - **Kelas:** XI RPL 2
 
+## 🌐 Demo Online
+- **Halaman Utama:** https://rania-n.github.io/traffic-light/
+- **Mode Tanpa Mobil:** https://rania-n.github.io/traffic-light/?mode=tanpa
+- **Mode Dengan Mobil:** https://rania-n.github.io/traffic-light/?mode=mobil
+
 ## ✨ Fitur Utama
 - **Dual Mode Simulasi** (dapat dipilih langsung lewat tombol di bagian atas):
   - **Tanpa Mobil**: Menampilkan simulasi siklus lampu lalu lintas 4 arah, *countdown timer*, dan indikator alur lajur aktif.
